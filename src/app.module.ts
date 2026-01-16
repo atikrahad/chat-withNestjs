@@ -1,7 +1,11 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { UserModule } from './user/user.module';
+import { AuthModule } from './auth/auth.module';
+import { MailModule } from './mail/mail.module';
 import { ConversationsModule } from './conversations/conversations.module';
 import { ConversationParticipantsModule } from './conversation-participants/conversation-participants.module';
 import { MessagesModule } from './messages/messages.module';
@@ -17,7 +21,33 @@ import { NotificationsModule } from './notifications/notifications.module';
 
 @Module({
   imports: [
+    // Configuration
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '.env',
+    }),
+
+    // Database
+    TypeOrmModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        type: 'postgres',
+        url: configService.get<string>('DATABASE_URL'),
+        autoLoadEntities: true,
+        synchronize: true, // Set to false in production
+        ssl: {
+          rejectUnauthorized: false,
+        },
+      }),
+    }),
+
+    // Auth & User
     UserModule,
+    AuthModule,
+    MailModule,
+
+    // Other modules
     ConversationsModule,
     ConversationParticipantsModule,
     MessagesModule,
