@@ -4,6 +4,6 @@ import { MessageReadsService } from './message-reads.service';
 
 @Module({
   controllers: [MessageReadsController],
-  providers: [MessageReadsService]
+  providers: [MessageReadsService],
 })
 export class MessageReadsModule {}

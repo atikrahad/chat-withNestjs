@@ -4,6 +4,6 @@ import { TypingStatusService } from './typing-status.service';
 
 @Module({
   controllers: [TypingStatusController],
-  providers: [TypingStatusService]
+  providers: [TypingStatusService],
 })
 export class TypingStatusModule {}

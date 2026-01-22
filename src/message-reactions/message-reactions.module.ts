@@ -4,6 +4,6 @@ import { MessageReactionsService } from './message-reactions.service';
 
 @Module({
   controllers: [MessageReactionsController],
-  providers: [MessageReactionsService]
+  providers: [MessageReactionsService],
 })
 export class MessageReactionsModule {}

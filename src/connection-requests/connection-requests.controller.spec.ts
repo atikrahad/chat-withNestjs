@@ -9,7 +9,9 @@ describe('ConnectionRequestsController', () => {
       controllers: [ConnectionRequestsController],
     }).compile();
 
-    controller = module.get<ConnectionRequestsController>(ConnectionRequestsController);
+    controller = module.get<ConnectionRequestsController>(
+      ConnectionRequestsController,
+    );
   });
 
   it('should be defined', () => {

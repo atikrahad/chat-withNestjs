@@ -4,6 +4,6 @@ import { ConversationParticipantsService } from './conversation-participants.ser
 
 @Module({
   controllers: [ConversationParticipantsController],
-  providers: [ConversationParticipantsService]
+  providers: [ConversationParticipantsService],
 })
 export class ConversationParticipantsModule {}

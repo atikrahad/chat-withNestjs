@@ -1,10 +1,21 @@
-import { Injectable, UnauthorizedException, ConflictException, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  UnauthorizedException,
+  ConflictException,
+  BadRequestException,
+} from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import { v4 as uuidv4 } from 'uuid';
 import { UserService } from '../user/user.service';
 import { MailService } from '../mail/mail.service';
-import { RegisterDto, LoginDto, ForgotPasswordDto, ResetPasswordDto, ChangePasswordDto } from './dto';
+import {
+  RegisterDto,
+  LoginDto,
+  ForgotPasswordDto,
+  ResetPasswordDto,
+  ChangePasswordDto,
+} from './dto';
 import { User } from '../user/entities/user.entity';
 
 export interface JwtPayload {
@@ -81,14 +92,19 @@ export class AuthService {
     };
   }
 
-  async forgotPassword(forgotPasswordDto: ForgotPasswordDto): Promise<{ message: string }> {
+  async forgotPassword(
+    forgotPasswordDto: ForgotPasswordDto,
+  ): Promise<{ message: string }> {
     const { email } = forgotPasswordDto;
 
     const user = await this.userService.findByEmail(email);
-    
+
     // Always return success to prevent email enumeration
     if (!user) {
-      return { message: 'If an account with that email exists, a password reset link has been sent.' };
+      return {
+        message:
+          'If an account with that email exists, a password reset link has been sent.',
+      };
     }
 
     // Generate reset token
@@ -104,15 +120,20 @@ export class AuthService {
     // Send reset email
     await this.mailService.sendPasswordResetEmail(email, resetToken);
 
-    return { message: 'If an account with that email exists, a password reset link has been sent.' };
+    return {
+      message:
+        'If an account with that email exists, a password reset link has been sent.',
+    };
   }
 
-  async resetPassword(resetPasswordDto: ResetPasswordDto): Promise<{ message: string }> {
+  async resetPassword(
+    resetPasswordDto: ResetPasswordDto,
+  ): Promise<{ message: string }> {
     const { token, newPassword } = resetPasswordDto;
 
     // Find user by reset token
     const user = await this.userService.findByPasswordResetToken(token);
-    
+
     if (!user) {
       throw new BadRequestException('Invalid or expired reset token');
     }
@@ -136,7 +157,10 @@ export class AuthService {
     return { message: 'Password has been reset successfully' };
   }
 
-  async changePassword(userId: string, changePasswordDto: ChangePasswordDto): Promise<{ message: string }> {
+  async changePassword(
+    userId: string,
+    changePasswordDto: ChangePasswordDto,
+  ): Promise<{ message: string }> {
     const { currentPassword, newPassword } = changePasswordDto;
 
     // Find user
@@ -146,7 +170,10 @@ export class AuthService {
     }
 
     // Verify current password
-    const isPasswordValid = await bcrypt.compare(currentPassword, user.password);
+    const isPasswordValid = await bcrypt.compare(
+      currentPassword,
+      user.password,
+    );
     if (!isPasswordValid) {
       throw new BadRequestException('Current password is incorrect');
     }
@@ -167,7 +194,11 @@ export class AuthService {
     return this.userService.findById(payload.sub);
   }
 
-  async getProfile(userId: string): Promise<Omit<User, 'password' | 'passwordResetToken' | 'passwordResetExpires'>> {
+  async getProfile(
+    userId: string,
+  ): Promise<
+    Omit<User, 'password' | 'passwordResetToken' | 'passwordResetExpires'>
+  > {
     const user = await this.userService.findById(userId);
     if (!user) {
       throw new UnauthorizedException('User not found');
@@ -175,9 +206,16 @@ export class AuthService {
     return this.sanitizeUser(user);
   }
 
-  private sanitizeUser(user: User): Omit<User, 'password' | 'passwordResetToken' | 'passwordResetExpires'> {
+  private sanitizeUser(
+    user: User,
+  ): Omit<User, 'password' | 'passwordResetToken' | 'passwordResetExpires'> {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { password, passwordResetToken, passwordResetExpires, ...sanitizedUser } = user;
+    const {
+      password,
+      passwordResetToken,
+      passwordResetExpires,
+      ...sanitizedUser
+    } = user;
     return sanitizedUser;
   }
 }

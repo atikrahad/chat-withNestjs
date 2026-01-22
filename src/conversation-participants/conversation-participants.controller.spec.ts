@@ -9,7 +9,9 @@ describe('ConversationParticipantsController', () => {
       controllers: [ConversationParticipantsController],
     }).compile();
 
-    controller = module.get<ConversationParticipantsController>(ConversationParticipantsController);
+    controller = module.get<ConversationParticipantsController>(
+      ConversationParticipantsController,
+    );
   });
 
   it('should be defined', () => {

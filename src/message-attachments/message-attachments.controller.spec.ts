@@ -9,7 +9,9 @@ describe('MessageAttachmentsController', () => {
       controllers: [MessageAttachmentsController],
     }).compile();
 
-    controller = module.get<MessageAttachmentsController>(MessageAttachmentsController);
+    controller = module.get<MessageAttachmentsController>(
+      MessageAttachmentsController,
+    );
   });
 
   it('should be defined', () => {

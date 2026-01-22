@@ -4,6 +4,6 @@ import { ConnectionRequestsService } from './connection-requests.service';
 
 @Module({
   controllers: [ConnectionRequestsController],
-  providers: [ConnectionRequestsService]
+  providers: [ConnectionRequestsService],
 })
 export class ConnectionRequestsModule {}

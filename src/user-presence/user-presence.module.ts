@@ -4,6 +4,6 @@ import { UserPresenceService } from './user-presence.service';
 
 @Module({
   controllers: [UserPresenceController],
-  providers: [UserPresenceService]
+  providers: [UserPresenceService],
 })
 export class UserPresenceModule {}

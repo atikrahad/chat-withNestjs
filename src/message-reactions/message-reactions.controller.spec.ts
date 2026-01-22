@@ -9,7 +9,9 @@ describe('MessageReactionsController', () => {
       controllers: [MessageReactionsController],
     }).compile();
 
-    controller = module.get<MessageReactionsController>(MessageReactionsController);
+    controller = module.get<MessageReactionsController>(
+      MessageReactionsController,
+    );
   });
 
   it('should be defined', () => {

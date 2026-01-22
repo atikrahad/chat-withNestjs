@@ -19,7 +19,9 @@ export class UserService {
   }
 
   async findByPasswordResetToken(token: string): Promise<User | null> {
-    return this.userRepository.findOne({ where: { passwordResetToken: token } });
+    return this.userRepository.findOne({
+      where: { passwordResetToken: token },
+    });
   }
 
   async create(userData: Partial<User>): Promise<User> {

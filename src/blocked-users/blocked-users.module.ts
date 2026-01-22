@@ -4,6 +4,6 @@ import { BlockedUsersService } from './blocked-users.service';
 
 @Module({
   controllers: [BlockedUsersController],
-  providers: [BlockedUsersService]
+  providers: [BlockedUsersService],
 })
 export class BlockedUsersModule {}
